@@ -115,7 +115,6 @@ Le serveur Odoo peut utiliser un autre interpréteur Python : dans l'installatio
 - RT10 : validation du workflow complet ; 7/7 scénarios réussis.
 - RT12 : cas limites, prédiction invalidée après édition, absence de règle, recalcul ; 6/6 scénarios réussis.
 
-Voir le bilan de validation dans `docs/RT14_preuves_et_tests.md`.
 
 ## 7. Perspectives
 
