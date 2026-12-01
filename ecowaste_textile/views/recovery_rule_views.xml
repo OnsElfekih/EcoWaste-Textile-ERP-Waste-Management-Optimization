@@ -55,14 +55,24 @@
         <field name="view_mode">tree,form</field>
     </record>
 
+    <!-- Application et regles visibles uniquement par l'administrateur. -->
     <menuitem id="menu_ecowaste_root"
               name="EcoWaste"
               sequence="50"
-              groups="stock.group_stock_user,base.group_system"/>
+              groups="base.group_system,-stock.group_stock_user"/>
+
+    <record id="menu_ecowaste_root" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [ref('base.group_system')])]"/>
+    </record>
+
     <menuitem id="menu_recovery_rules"
               name="Règles de valorisation"
               parent="menu_ecowaste_root"
               action="action_recovery_rules"
               sequence="10"
               groups="base.group_system"/>
+
+    <record id="menu_recovery_rules" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [ref('base.group_system')])]"/>
+    </record>
 </odoo>

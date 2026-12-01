@@ -4,10 +4,16 @@
         <field name="name">Tableau de bord EcoWaste Textile</field>
         <field name="tag">ecowaste_textile.dashboard</field>
     </record>
+
     <menuitem id="menu_ecowaste_dashboard"
               name="Tableau de bord"
               parent="menu_ecowaste_root"
               action="action_ecowaste_dashboard"
               sequence="1"
-              groups="stock.group_stock_user,base.group_system"/>
+              groups="base.group_system,-stock.group_stock_user"/>
+
+    <!-- Remplacer les anciens groupes, y compris lors d'une mise a niveau. -->
+    <record id="menu_ecowaste_dashboard" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [ref('base.group_system')])]"/>
+    </record>
 </odoo>
