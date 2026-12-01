@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="ecowaste_textile.Dashboard" owl="1">
+        <div class="o_ecowaste_dashboard o_action">
+            <div class="ew-header">
+                <div>
+                    <h1><i class="fa fa-leaf"/> Tableau de bord EcoWaste Textile</h1>
+                    <p>Suivi de la gestion et de la valorisation des rebuts textiles</p>
+                </div>
+                <button class="ew-refresh" t-on-click="loadData"><i class="fa fa-refresh"/> Actualiser</button>
+            </div>
+            <t t-if="state.loading">
+                <div class="ew-loading">Chargement des données Odoo…</div>
+            </t>
+            <t t-else="">
+                <div class="ew-kpis">
+                    <div class="ew-kpi ew-total"><div class="ew-kpi-label"><i class="fa fa-cubes"/> Total rebuts</div><div class="ew-kpi-number" t-esc="state.kpis.total"/></div>
+                    <div class="ew-kpi ew-reuse"><div class="ew-kpi-label"><i class="fa fa-recycle"/> Réutilisation</div><div class="ew-kpi-number" t-esc="state.kpis.reuse"/></div>
+                    <div class="ew-kpi ew-recycle"><div class="ew-kpi-label"><i class="fa fa-refresh"/> Recyclage</div><div class="ew-kpi-number" t-esc="state.kpis.recycle"/></div>
+                    <div class="ew-kpi ew-disposal"><div class="ew-kpi-label"><i class="fa fa-trash"/> Élimination</div><div class="ew-kpi-number" t-esc="state.kpis.disposal"/></div>
+                    <div class="ew-kpi ew-pending"><div class="ew-kpi-label"><i class="fa fa-search"/> À examiner</div><div class="ew-kpi-number" t-esc="state.kpis.pending"/></div>
+                </div>
+                <p class="ew-explain">Les traitements par catégorie comptent les décisions validées ou réalisées. « À examiner » compte les rebuts encore en attente.</p>
+                <div class="ew-charts">
+                    <section class="ew-panel">
+                        <h2><i class="fa fa-pie-chart"/> Répartition des traitements</h2>
+                        <div class="ew-donut-area">
+                            <div class="ew-donut" t-att-style="donutStyle"><div class="ew-donut-inner"><strong t-esc="totalCategories"/><small>rebuts suivis</small></div></div>
+                            <div class="ew-legend">
+                                <t t-foreach="distribution" t-as="entry" t-key="entry.name">
+                                    <div class="ew-legend-row"><span class="ew-swatch" t-att-style="'background:' + entry.color"/><span t-esc="entry.name"/><b t-esc="entry.count"/><small><t t-esc="entry.pct"/> %</small></div>
+                                </t>
+                            </div>
+                        </div>
+                    </section>
+                    <section class="ew-panel">
+                        <h2><i class="fa fa-bar-chart"/> Rebuts par matière textile</h2>
+                        <div class="ew-material-chart">
+                            <t t-foreach="materialBars" t-as="bar" t-key="bar.label">
+                                <div class="ew-material-col">
+                                    <b t-esc="bar.count"/>
+                                    <div class="ew-bar-holder"><div class="ew-bar" t-att-style="'height:' + bar.height + ';background:' + bar.color"/></div>
+                                    <small t-esc="bar.label"/>
+                                </div>
+                            </t>
+                        </div>
+                        <p class="ew-help">Rebuts ayant une matière renseignée</p>
+                    </section>
+                    <section class="ew-panel">
+                        <h2><i class="fa fa-line-chart"/> Évolution mensuelle des rebuts</h2>
+                        <svg class="ew-line-chart" viewBox="0 0 500 195" role="img" aria-label="Évolution des créations de rebuts sur six mois">
+                            <line x1="30" y1="165" x2="470" y2="165" stroke="#cbd5df" stroke-width="1"/>
+                            <line x1="30" y1="100" x2="470" y2="100" stroke="#e8edf3" stroke-width="1"/>
+                            <line x1="30" y1="40" x2="470" y2="40" stroke="#e8edf3" stroke-width="1"/>
+                            <path t-att-d="linePath" fill="none" stroke="#2f986e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                            <t t-foreach="linePoints" t-as="point" t-key="point.label">
+                                <circle t-att-cx="point.x" t-att-cy="point.y" r="4.5" fill="#fff" stroke="#2f986e" stroke-width="2.5"/>
+                                <text t-att-x="point.x" t-att-y="point.y - 11" text-anchor="middle" font-size="12" fill="#263348" t-esc="point.count"/>
+                                <text t-att-x="point.x" y="185" text-anchor="middle" font-size="10" fill="#677486" t-esc="point.label"/>
+                            </t>
+                        </svg>
+                        <p class="ew-help">Nombre de rebuts créés par mois sur les six derniers mois</p>
+                    </section>
+                </div>
+                <div class="ew-bottom">
+                    <section class="ew-panel ew-recent">
+                        <div class="ew-panel-head"><h2><i class="fa fa-list"/> Derniers rebuts</h2><button class="ew-link" t-on-click="openScraps">Voir tous les rebuts <i class="fa fa-arrow-right"/></button></div>
+                        <div class="ew-table-wrap">
+                            <table class="ew-table"><thead><tr><th>Référence</th><th>Matière</th><th>Qualité</th><th>Traitement</th><th>Statut</th></tr></thead>
+                                <tbody><t t-foreach="state.latest" t-as="scrap" t-key="scrap.id">
+                                    <tr><td><button class="ew-record-link" t-on-click="() => this.openScrap(scrap.id)" t-esc="scrap.name"/></td><td t-esc="scrap.material"/><td t-esc="scrap.quality"/><td t-esc="scrap.treatment"/><td><span class="ew-status" t-esc="scrap.status"/></td></tr>
+                                </t>
+                                <tr t-if="!state.latest.length"><td colspan="5">Aucun rebut enregistré.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                    <section class="ew-panel ew-ml">
+                        <h2><i class="fa fa-cogs"/> Aide à la décision ML</h2>
+                        <div class="ew-ml-row"><span>Version du modèle</span><strong>synthetic-v1</strong></div>
+                        <div class="ew-ml-row"><span>Algorithme</span><strong>Logistic Regression</strong></div>
+                        <div class="ew-ml-row"><span>Seuil expérimental</span><strong>80 %</strong></div>
+                        <p class="ew-ml-note"><i class="fa fa-info-circle"/> Les garde-fous métier et la validation humaine restent prioritaires.</p>
+                    </section>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>
