@@ -140,7 +140,6 @@ EcoWasteTextile/
 │   └── ml_artifacts/{model.joblib,evaluation.json}
 ├── ml/{generate_dataset.py,train.py,predict.py}
 ├── tests_manual/
-├── docs/
 ├── README_ML.md
 └── requirements-ml.txt
 ```
@@ -183,7 +182,7 @@ Les données synthétiques peuvent être régénérées ; `ml/data/textile_waste
 | D02 — premier affichage dashboard | Affichage observé dans Odoo |
 | D03–D07 — recette complète dashboard | À finaliser / documenter |
 
-Voir [RT14 — bilan et preuves](docs/RT14_preuves_et_tests.md) pour le détail et les captures à produire. Un script de contrôle non destructif des KPI est disponible dans `docs/RT14_dashboard_smoke_odoo.py` et s’exécute dans le shell Odoo.
+Les scripts de vérification disponibles sont regroupés dans `tests_manual/`. Les résultats des campagnes RT08-C, RT09, RT10 et RT12 sont résumés ci-dessus.
 
 ## Limites et perspectives
 
@@ -195,8 +194,6 @@ Voir [RT14 — bilan et preuves](docs/RT14_preuves_et_tests.md) pour le détail 
 
 ## Livraison et démonstration
 
-- [RT15 — complément pour le rapport ERP](docs/RT15_rapport_complement.tex)
-- [RT16 — scénario de démonstration](docs/RT16_guide_demonstration.md)
-- [RT16 — vérification avant livraison](docs/RT16_checklist_livraison.md)
+La livraison finale comprend le code source, les résultats des tests, le rapport ERP et le scénario de démonstration.
 
 **État : prototype fonctionnel et testé ; documentation, recette visuelle du dashboard et livraison en cours de finalisation.**
