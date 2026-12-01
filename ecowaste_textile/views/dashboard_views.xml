@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="action_ecowaste_dashboard" model="ir.actions.client">
+        <field name="name">Tableau de bord EcoWaste Textile</field>
+        <field name="tag">ecowaste_textile.dashboard</field>
+    </record>
+    <menuitem id="menu_ecowaste_dashboard"
+              name="Tableau de bord"
+              parent="menu_ecowaste_root"
+              action="action_ecowaste_dashboard"
+              sequence="1"
+              groups="stock.group_stock_user,base.group_system"/>
+</odoo>

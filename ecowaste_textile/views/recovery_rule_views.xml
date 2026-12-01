@@ -58,7 +58,7 @@
     <menuitem id="menu_ecowaste_root"
               name="EcoWaste"
               sequence="50"
-              groups="base.group_system"/>
+              groups="stock.group_stock_user,base.group_system"/>
     <menuitem id="menu_recovery_rules"
               name="Règles de valorisation"
               parent="menu_ecowaste_root"
